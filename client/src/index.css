@@ -1,0 +1,90 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Marquee animation for headlines */
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.marquee { position: relative; }
+.marquee-track {
+  display: inline-block;
+  min-width: 200%; /* allows duplication for seamless loop */
+  animation: marquee 24s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track { animation-duration: 60s; }
+}
+
+/* Basic typography */
+@layer base {
+  html { @apply text-[16px]; }
+  body { @apply bg-neutral-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 leading-relaxed overflow-x-hidden font-sans antialiased; }
+  h1 { @apply font-serif font-black tracking-tight text-[24px]; }
+  h2 { @apply font-serif font-bold tracking-tight text-[20px]; }
+  h3 { @apply font-serif font-bold tracking-tight text-[18px]; }
+  a { @apply text-slate-900 hover:text-primary dark:text-sky-300 dark:hover:text-white underline-offset-2; }
+  img { @apply block max-w-full h-auto; }
+}
+
+/* Responsive type scale */
+@layer base {
+  @screen tablet {
+    html { @apply text-[17px]; }
+    h1 { @apply text-[30px]; }
+    h2 { @apply text-[24px]; }
+    h3 { @apply text-[20px]; }
+  }
+  @screen laptop {
+    h1 { @apply text-[34px]; }
+    h2 { @apply text-[26px]; }
+    h3 { @apply text-[22px]; }
+  }
+  @screen desktop {
+    h1 { @apply text-[38px]; }
+    h2 { @apply text-[28px]; }
+  }
+  @screen ultra {
+    h1 { @apply text-[44px]; }
+    h2 { @apply text-[32px]; }
+  }
+}
+
+@layer components {
+  .eyebrow { @apply inline-block text-[10px] uppercase tracking-[0.12em] text-slate-700 dark:text-slate-400; }
+  .badge-accent { @apply inline-block text-[10px] uppercase tracking-wide bg-accent/20 text-slate-900 dark:text-slate-900 px-2 py-0.5 rounded; }
+
+  /* Container helper for ultra/desktop widths */
+  .site-container { @apply mx-auto px-3 sm:px-4 laptop:max-w-[1280px] desktop:max-w-[1440px] ultra:max-w-[1600px]; }
+
+  /* Reusable cards */
+  .card { @apply border rounded-lg bg-white shadow-sm transition-shadow dark:bg-slate-900 dark:border-slate-800; }
+  .card:hover { @apply shadow-md dark:shadow-none; }
+  .card-pressable { @apply card overflow-hidden hover:shadow-md; }
+  .meta { @apply text-xs text-slate-500 dark:text-slate-400; }
+
+  /* Hide scrollbars for horizontal nav overflow */
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+  /* Primary nav */
+  .nav-link { @apply relative px-3 py-2 text-slate-800 hover:text-slate-900 hover:bg-slate-100 rounded transition dark:text-slate-200 dark:hover:text-white dark:hover:bg-slate-800; }
+  .nav-link::after { content: ""; @apply absolute left-3 right-3 -bottom-0.5 h-0.5 bg-accent scale-x-0 origin-left transition-transform; }
+  .nav-link:hover::after { @apply scale-x-100; }
+  .nav-link--active { @apply font-semibold text-slate-900 dark:text-white; }
+  .nav-link--active::after { @apply scale-x-100; }
+
+  /* Rail titles */
+  .rail-title { @apply text-2xl font-serif font-bold flex items-center gap-2; }
+  .rail-bar { @apply inline-block h-5 w-1 bg-accent rounded; }
+  .rail-divider { @apply h-px bg-slate-200 dark:bg-slate-800 mb-4; }
+
+  /* Tablet chips */
+  .chip { @apply inline-flex items-center px-3 py-1.5 rounded-full bg-slate-100 text-slate-800 hover:bg-slate-200 transition; }
+  .chip--active { @apply bg-accent/30; }
+}

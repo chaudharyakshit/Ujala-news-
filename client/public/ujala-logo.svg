@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="640" height="180" viewBox="0 0 640 180" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Ujala (1940 से प्रकाशित)">
+  <defs>
+    <linearGradient id="silver" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#E5E7EB"/>
+      <stop offset="100%" stop-color="#BFC3C8"/>
+    </linearGradient>
+    <linearGradient id="deepRed" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#9E1B21"/>
+      <stop offset="100%" stop-color="#B71C1C"/>
+    </linearGradient>
+    <filter id="softShadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Emblem: minimal torch/flame for truth & integrity -->
+  <g transform="translate(36,40)" filter="url(#softShadow)">
+    <rect x="-8" y="-8" width="72" height="72" rx="14" fill="url(#silver)"/>
+    <g transform="translate(28,8)">
+      <path d="M8 0 C18 8 18 20 8 28 C-2 20 -2 8 8 0Z" fill="url(#deepRed)"/>
+      <rect x="6.5" y="28" width="3" height="20" rx="1.5" fill="#374151"/>
+    </g>
+  </g>
+
+  <!-- Wordmark: Ujala -->
+  <g transform="translate(120,64)">
+    <!-- Silver outline -->
+    <text x="0" y="0" font-family="'Mukti Narrow','Noto Sans Devanagari','Poppins',sans-serif" font-size="86" font-weight="800" fill="url(#silver)" stroke="#8F9AA3" stroke-width="1.5">उजाला</text>
+    <!-- Deep red fill slightly inset -->
+    <text x="1.5" y="1.5" font-family="'Mukti Narrow','Noto Sans Devanagari','Poppins',sans-serif" font-size="86" font-weight="800" fill="url(#deepRed)">उजाला</text>
+  </g>
+
+  <!-- Tagline line -->
+  <line x1="120" y1="104" x2="600" y2="104" stroke="url(#silver)" stroke-width="1" stroke-linecap="round"/>
+
+  <!-- Tagline: 1940 से प्रकाशित -->
+  <text x="120" y="132" font-family="'Noto Sans Devanagari','Poppins',sans-serif" font-size="20" font-weight="600" fill="#374151">(1940 से प्रकाशित)</text>
+
+  <!-- Values: truth & integrity -->
+  <text x="120" y="156" font-family="'Inter','Noto Sans Devanagari',sans-serif" font-size="14" fill="#6B7280" letter-spacing="0.5">
+    सत्य • निष्पक्षता • 80+ वर्षों की पत्रकारिता
+  </text>
+</svg>
